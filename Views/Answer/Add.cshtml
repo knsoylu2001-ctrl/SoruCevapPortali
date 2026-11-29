@@ -1,0 +1,26 @@
+@model AnswerViewModel
+@{
+    ViewData["Title"] = "Yeni Cevap Ekle";
+}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-action="Add" method="post">
+            <div class="mb-3">
+                <label asp-for="QuestionId" class="form-label"></label>
+                <select asp-for="QuestionId" asp-items="ViewBag.Questions" class="form-select"></select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Content" class="form-label"></label>
+                <textarea asp-for="Content" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Content" class="text-danger small"></span>
+            </div>
+            <div class="form-check mb-3">
+                <input asp-for="IsAccepted" class="form-check-input" />
+                <label asp-for="IsAccepted" class="form-check-label"></label>
+            </div>
+            <button type="submit" class="btn btn-success">Kaydet</button>
+            <a asp-action="Index" class="btn btn-secondary">İptal</a>
+        </form>
+    </div>
+</div>
